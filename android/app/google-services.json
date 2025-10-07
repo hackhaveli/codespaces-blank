@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "834103113184",
+    "project_id": "trego-2",
+    "storage_bucket": "trego-2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:834103113184:android:39ed110fb9fbb1e65de785",
+        "android_client_info": {
+          "package_name": "com.trego"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "834103113184-37c63mmvlu5d0a428bq94381r7nk128q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.trego",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "834103113184-tn21dv3la2bc6p33p9q0u5c92q88bc04.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.trego",
+            "certificate_hash": "944c6a6277bf15c18139b6c58e85f23b49e50b51"
+          }
+        },
+        {
+          "client_id": "834103113184-6uqas7096qj6cvtq3ifotf28m3a3g16n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDioI6Bb6FHpq0kDw9Y8qGrkRq6kFvzUbk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "834103113184-6uqas7096qj6cvtq3ifotf28m3a3g16n.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "834103113184-p7f8gk03seelssr8r6odaailbum51dh2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.trego"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>834103113184-p7f8gk03seelssr8r6odaailbum51dh2.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.834103113184-p7f8gk03seelssr8r6odaailbum51dh2</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>834103113184-37c63mmvlu5d0a428bq94381r7nk128q.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyD6YB3nLRuh4p4juPk9MYM_-lWHJC-Da-Q</string>
+	<key>GCM_SENDER_ID</key>
+	<string>834103113184</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.trego</string>
+	<key>PROJECT_ID</key>
+	<string>trego-2</string>
+	<key>STORAGE_BUCKET</key>
+	<string>trego-2.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:834103113184:ios:b18f78c193bbd3ea5de785</string>
+</dict>
+</plist>

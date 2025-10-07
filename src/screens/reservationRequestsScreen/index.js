@@ -1,0 +1,2 @@
+import ReservationRequestsScreen from './ReservationRequestsScreen'
+export default ReservationRequestsScreen

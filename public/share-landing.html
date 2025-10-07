@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trego - Car & House Rental</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .emoji {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .property-info {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .property-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .property-details {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .download-btn:active {
+            transform: translateY(0);
+        }
+        
+        .app-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .app-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        
+        .app-link:hover {
+            background: #e9ecef;
+        }
+        
+        .loading {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">🚗🏠</div>
+        <div class="logo">Trego</div>
+        <div class="title">Car & House Rental</div>
+        <div class="subtitle">Find your perfect rental property with Trego</div>
+        
+        <div class="property-info" id="propertyInfo">
+            <div class="property-title" id="propertyTitle">Loading property details...</div>
+            <div class="property-details" id="propertyDetails">
+                <div>📍 Location: <span id="location">-</span></div>
+                <div>💰 Price: <span id="price">-</span> GNF per day</div>
+                <div>📅 Available: <span id="availability">-</span></div>
+            </div>
+        </div>
+        
+        <button class="download-btn" onclick="openApp()">
+            Open in Trego App
+        </button>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Opening app...</p>
+        </div>
+        
+        <div class="app-links">
+            <a href="#" class="app-link" onclick="downloadApp('ios')">Download for iOS</a>
+            <a href="#" class="app-link" onclick="downloadApp('android')">Download for Android</a>
+        </div>
+    </div>
+
+    <script>
+        // Parse URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type') || 'property';
+        const id = urlParams.get('id');
+        
+        // Update property info based on URL
+        function updatePropertyInfo() {
+            if (type === 'car') {
+                document.getElementById('propertyTitle').textContent = 'Amazing Car Available';
+                document.getElementById('location').textContent = 'Various Locations';
+                document.getElementById('price').textContent = 'From 50,000';
+                document.getElementById('availability').textContent = 'Check app for dates';
+            } else if (type === 'house') {
+                document.getElementById('propertyTitle').textContent = 'Beautiful House Available';
+                document.getElementById('location').textContent = 'Various Locations';
+                document.getElementById('price').textContent = 'From 100,000';
+                document.getElementById('availability').textContent = 'Check app for dates';
+            }
+        }
+        
+        // Open app or redirect to store
+        function openApp() {
+            const loading = document.getElementById('loading');
+            loading.style.display = 'block';
+            
+            // Try to open the app
+            const appUrl = `trego://${type}/${id}`;
+            const fallbackUrl = type === 'car' ? 'https://play.google.com/store/apps/details?id=com.trego' : 'https://apps.apple.com/app/trego';
+            
+            // Create hidden iframe to try opening the app
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = appUrl;
+            document.body.appendChild(iframe);
+            
+            // Set timeout to redirect if app doesn't open
+            setTimeout(() => {
+                loading.style.display = 'none';
+                window.location.href = fallbackUrl;
+            }, 2000);
+            
+            // Remove iframe after attempt
+            setTimeout(() => {
+                document.body.removeChild(iframe);
+            }, 3000);
+        }
+        
+        // Download app links
+        function downloadApp(platform) {
+            if (platform === 'ios') {
+                window.open('https://apps.apple.com/app/trego', '_blank');
+            } else if (platform === 'android') {
+                window.open('https://play.google.com/store/apps/details?id=com.trego', '_blank');
+            }
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updatePropertyInfo();
+            
+            // Auto-attempt to open app on mobile devices
+            if (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                setTimeout(openApp, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
+
